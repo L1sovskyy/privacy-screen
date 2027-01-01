@@ -1,0 +1,19 @@
+name: Publish Privacy Screen 0.2.0
+on:
+  push:
+    branches: [publish-v0.2.0]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          echo "62d2ebecb009745023e70ae00124c06619961f3e63172fe3d47784afbe8a629b  Privacy-Screen-0.2.0-windows-x64.exe" | sha256sum -c -
+          gh release create v0.2.0 Privacy-Screen-0.2.0-windows-x64.exe --verify-tag --title "Privacy Screen 0.2.0" --notes-file release-020.md --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
